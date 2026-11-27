@@ -1,5 +1,5 @@
 // PEGA AQUÍ LA URL DE TU GOOGLE APPS SCRIPT:
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw4wabcixl0R5OxbBeLApsdXIlzqTvmoBCUNLHIV3XDkHoA-vR4Pk_EIqX59dCqqw7EVg/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbythkqe5GUjmbacXjBKxnOhRkKB2Ul2S8L4_hoyriNTjXvsjisfF46wEwsTGO8RznqxjQ/exec";
 const WHATSAPP_NUMBER = "5492325460892";
 
 let allProducts = [];
