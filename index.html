@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>De Todo un Poco | Catálogo Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <img src="logo.jpg" alt="Logo De Todo un Poco" class="logo">
+        <div>
+          <h1>De Todo un Poco</h1>
+          <p class="tagline">Mascotas • Librería • Tecnología • Bazar</p>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="btn-admin-modal" class="btn-icon" title="Acceso Dueña">
+          <i class="fas fa-user-lock"></i>
+        </button>
+        <button id="btn-cart" class="btn-cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Buscador y Filtros -->
+  <section class="filters-section container">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="search-input" placeholder="¿Qué estás buscando hoy?">
+    </div>
+    <div class="category-pills" id="category-filters">
+      <button class="pill active" data-category="Todas">Todas</button>
+      <button class="pill" data-category="Mascotas">Mascotas</button>
+      <button class="pill" data-category="Librería">Librería</button>
+      <button class="pill" data-category="Tecnología">Tecnología</button>
+      <button class="pill" data-category="Bazar y Hogar">Bazar y Hogar</button>
+      <button class="pill" data-category="Otros">Otros</button>
+    </div>
+  </section>
+
+  <!-- Catálogo de Productos -->
+  <main class="container">
+    <div id="loader" class="loader">Cargando productos...</div>
+    <div id="products-grid" class="products-grid"></div>
+  </main>
+
+  <!-- Modal Ampliar Imagen (Lightbox) -->
+  <div id="lightbox-modal" class="modal">
+    <span class="close-modal" id="close-lightbox">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="Vista ampliada">
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <!-- Panel Lateral del Carrito -->
+  <aside id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h2><i class="fas fa-shopping-bag"></i> Tu Pedido</h2>
+      <button id="close-cart" class="close-btn">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items">
+      <p class="empty-msg">Tu carrito está vacío.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total estimado:</span>
+        <strong id="cart-total-price">$0</strong>
+      </div>
+      <button id="btn-checkout-whatsapp" class="btn-whatsapp">
+        <i class="fab fa-whatsapp"></i> Enviar Pedido por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Modal Acceso y Panel de Administración -->
+  <div id="admin-modal" class="modal">
+    <div class="modal-box">
+      <span class="close-modal" id="close-admin">&times;</span>
+      
+      <!-- Formulario de Login -->
+      <div id="admin-login-view">
+        <h2>Acceso Exclusivo Dueña</h2>
+        <form id="login-form">
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" id="admin-email" required placeholder="tu@correo.com">
+          </div>
+          <div class="form-group">
+            <label>Contraseña</label>
+            <input type="password" id="admin-pass" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn-primary">Ingresar</button>
+        </form>
+      </div>
+
+      <!-- Panel de Gestión (Solo visible al iniciar sesión) -->
+      <div id="admin-dashboard-view" style="display: none;">
+        <div class="admin-header">
+          <h2>Publicar Nuevo Producto</h2>
+          <button id="btn-logout" class="btn-small-danger">Cerrar Sesión</button>
+        </div>
+        <form id="add-product-form">
+          <div class="form-group">
+            <label>Nombre del Producto</label>
+            <input type="text" id="prod-name" required placeholder="Ej: Auriculares Bluetooth">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Categoría</label>
+              <select id="prod-category" required>
+                <option value="Mascotas">Mascotas</option>
+                <option value="Librería">Librería</option>
+                <option value="Tecnología">Tecnología</option>
+                <option value="Bazar y Hogar">Bazar y Hogar</option>
+                <option value="Otros">Otros</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Precio ($)</label>
+              <input type="number" id="prod-price" required min="1" step="any" placeholder="Ej: 15000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Foto del Producto</label>
+            <input type="file" id="prod-image" accept="image/*" required>
+          </div>
+          <button type="submit" id="btn-save-product" class="btn-primary">Publicar Producto</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <p>© 2026 De Todo un Poco • Pedidos por WhatsApp al 2325-460892</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
